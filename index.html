@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070a1c">
+<meta name="description" content="A little birthday world made with love for Khushi Didi — a midnight surprise from her younger brother.">
+<meta property="og:title" content="For Khushi Didi ❤️ — A Birthday World Made With Love">
+<meta property="og:description" content="A midnight birthday surprise: countdown, particle magic, memories, seven letters and more.">
+<meta property="og:type" content="website">
+<title>For Khushi Didi ❤️ — A Birthday World Made With Love</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Animated starry-sky background (drawn by js/script.js) -->
+<canvas id="starsCanvas" aria-hidden="true"></canvas>
+<div class="moon-decor" aria-hidden="true"><span class="moon-glow"></span><span class="moon-disc"></span></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<!-- ===================== MUSIC CONTROL =====================
+     HOW TO CHANGE THE MUSIC:
+     1) Put your song at  assets/music/birthday-song.mp3
+        (or change the src below / MEDIA.music in js/script.js)
+     2) Music never autoplays — it starts only when the play button is tapped. -->
+<div class="music-widget glass" id="musicWidget">
+  <button id="musicToggle" class="music-toggle" aria-label="Play background music" aria-pressed="false">
+    <svg id="musicIconPlay" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="musicIconPause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <span class="music-label">Music</span>
+  <input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="Music volume">
+</div>
+<audio id="bgMusic" src="assets/music/birthday-song.mp3" loop preload="none"></audio>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     OPENING GATE  (shown before midnight)
+     ============================================================ -->
+<section id="gate" class="scene gate-scene">
+  <div class="gate-inner">
+    <div class="gate-moon-badge" aria-hidden="true">
+      <img src="assets/icons/moon.svg" alt="" width="30" height="30">
+    </div>
+    <h1 class="gate-title">KHUSHI</h1>
+    <p class="gate-subtitle">A Little World Made Just For You.</p>
+    <div class="gold-divider" aria-hidden="true"><span></span><img src="assets/icons/heart.svg" alt="" width="16" height="16"><span></span></div>
+    <p class="gate-line">Hey Khushi Didi... ❤️</p>
+    <p class="gate-line">Kuch special hai aapke liye.</p>
+    <p class="gate-line soft">Aaj ki raat thodi si different hone wali hai.</p>
+    <button id="openSurpriseBtn" class="btn-gold btn-large pulse-glow" type="button">
+      Open Your Surprise ✨
+    </button>
+    <p class="gate-hint">Made with love, by your little brother</p>
+  </div>
+  <span class="sparkle s1" aria-hidden="true">✦</span>
+  <span class="sparkle s2" aria-hidden="true">✦</span>
+  <span class="sparkle s3" aria-hidden="true">✦</span>
+</section>
+
+<!-- ============================================================
+     MIDNIGHT COUNTDOWN  (31 Dec 2026 → 1 Jan 2027, 00:00 IST)
+     ============================================================ -->
+<section id="countdownScene" class="scene countdown-scene" hidden>
+  <div class="countdown-inner">
+    <p class="eyebrow">31 December 2026 · The Last Night of the Year</p>
+    <h2 class="countdown-heading">Bas kuch hi pal...</h2>
+    <p class="countdown-sub">...phir ek special moment aapka intezaar kar raha hai. ❤️</p>
+
+    <div class="clock-ring" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><circle class="ring-track" cx="100" cy="100" r="92"/><circle id="ringProgress" class="ring-fill" cx="100" cy="100" r="92"/></svg>
+      <div class="clock-hands"><span class="hand hand-hour"></span><span class="hand hand-minute"></span><span class="hand hand-second"></span><span class="hand hand-dot"></span></div>
+    </div>
+
+    <div class="countdown-tiles" role="timer" aria-label="Countdown to Khushi's birthday">
+      <div class="tile glass"><span class="tile-num" id="cdDays">00</span><span class="tile-label">Days</span></div>
+      <div class="tile glass"><span class="tile-num" id="cdHours">00</span><span class="tile-label">Hours</span></div>
+      <div class="tile glass"><span class="tile-num" id="cdMinutes">00</span><span class="tile-label">Minutes</span></div>
+      <div class="tile glass"><span class="tile-num" id="cdSeconds">00</span><span class="tile-label">Seconds</span></div>
+    </div>
+    <p class="countdown-date">1 January 2027 · 12:00 AM IST</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAIN BIRTHDAY EXPERIENCE  (revealed at / after midnight)
+     ============================================================ -->
+<main id="experience" hidden>
+
+  <nav class="top-nav glass" aria-label="Birthday sections">
+    <span class="nav-brand"><img src="assets/icons/heart.svg" alt="" width="16" height="16"> For Khushi Didi</span>
+    <span class="nav-links">
+      <a href="#wishes">Wishes</a>
+      <a href="#gallery">Memories</a>
+      <a href="#letters">Letters</a>
+      <a href="#finalLetter">Final Letter</a>
+    </span>
+  </nav>
+
+  <!-- ===== MAGICAL PARTICLE REVEAL ===== -->
+  <section id="revealScene" class="scene reveal-scene">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="reveal-greeting" id="revealGreeting">
+      <p class="reveal-main">Happy Birthday, Khushi Didi! ❤️</p>
+      <p class="reveal-blessing">Bhagwan kare aapki life hamesha happiness, success aur beautiful memories se bhari rahe.</p>
+      <a href="#wishes" id="beginJourneyBtn" class="btn-gold">Begin Your Journey ↓</a>
+    </div>
+    <button id="skipRevealBtn" class="btn-ghost skip-btn" type="button">Skip ✨</button>
+  </section>
+
+  <!-- ===== PERSONALIZED WISHING SECTION ===== -->
+  <section id="wishes" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter One · Birthday Wishes</p>
+      <h2 class="section-title">Aaj Ka Din Sirf <em>Aapka</em> Hai</h2>
+    </div>
+
+    <div class="wish-card glass reveal" id="wishCard">
+      <img class="wish-card-icon" src="assets/icons/heart.svg" alt="" width="26" height="26">
+      <p id="wishCardText" class="wish-card-text">Happy Birthday meri pyaari Didi! ❤️</p>
+      <button id="moreWishBtn" class="btn-gold" type="button">Send Me More Wishes 💌</button>
+      <p class="wish-counter" id="wishCounter">Wish 1 of 10</p>
+    </div>
+
+    <!-- Cute interactive wishes -->
+    <div class="interactive-zone reveal">
+      <h3 class="interactive-title">Tap Something Cute ✨</h3>
+      <p class="interactive-hint">Stars, hearts aur ek chhota sa gift — sab mein aapke liye ek wish chhupi hai.</p>
+
+      <div class="interactive-row">
+        <button class="tap-star tap-btn" type="button" aria-label="Tap a star to reveal a wish">
+          <img src="assets/icons/star.svg" alt="" width="34" height="34"><span>Tap a Star</span>
+        </button>
+        <button class="tap-heart tap-btn" type="button" aria-label="Tap a heart to reveal a sweet message">
+          <img src="assets/icons/heart.svg" alt="" width="34" height="34"><span>Tap a Heart</span>
+        </button>
+        <button class="tap-gift tap-btn" id="giftBtn" type="button" aria-label="Open the gift box to reveal a surprise wish">
+          <span class="gift-wrap" aria-hidden="true">
+            <span class="gift-lid"></span>
+            <span class="gift-body"><span class="gift-ribbon"></span></span>
+          </span>
+          <span>Open the Gift</span>
+        </button>
+      </div>
+
+      <div class="interactive-message glass" id="interactiveMsg" aria-live="polite">
+        <p id="interactiveMsgText">Yahan ek wish aapka intezaar kar rahi hai... kisi ek ko tap karo! ✨</p>
+      </div>
+
+      <button id="specialBtn" class="btn-ghost special-btn" type="button">One More Thing, Didi... 💖</button>
+    </div>
+  </section>
+
+  <!-- ===== MEMORIES GALLERY =====
+       HOW TO ADD YOUR PHOTOS:
+       Copy your photos into assets/photos/ (sister) or assets/memories/ (shared moments),
+       then edit the MEDIA list at the top of js/script.js — one line per photo. -->
+  <section id="gallery" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter Two · Memories</p>
+      <h2 class="section-title">Little Moments, <em>Beautiful</em> Memories</h2>
+      <p class="section-sub">Kuch yaadein kabhi purani nahi hoti. ❤️</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"><!-- polaroid cards are built by js/script.js from MEDIA --></div>
+    <div class="video-card glass reveal" id="videoCard">
+      <video id="memoryVideo" controls playsinline preload="metadata"
+             poster="assets/images/video-poster.jpg"
+             src="assets/videos/memory-video1.mp4"></video>
+      <p class="video-caption">A little video memory ❤️ <span class="replace-note">(replace assets/videos/memory-video1.mp4 with your own video)</span></p>
+    </div>
+  </section>
+
+  <!-- ===== SEVEN DIGITAL LETTERS ===== -->
+  <section id="letters" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter Three · Letters From Your Brother</p>
+      <h2 class="section-title">Seven Letters, <em>Only For You</em></h2>
+      <p class="section-sub">Har envelope mein ek chhoti si baat, jo main shayad roz keh nahi pata... 💌</p>
+    </div>
+
+    <div class="letters-stage reveal">
+      <p class="letter-progress" id="letterProgress">Letter 1 of 7</p>
+
+      <button class="envelope-wrap" id="envelopeBtn" type="button" aria-label="Open this letter">
+        <span class="envelope" id="envelope">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter-peek" aria-hidden="true">💌</span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal"><img src="assets/icons/heart.svg" alt="" width="20" height="20"></span>
+        </span>
+        <span class="envelope-hint" id="envelopeHint">Tap to open ✨</span>
+      </button>
+
+      <article class="letter-card glass" id="letterCard" aria-live="polite">
+        <span class="letter-accent" id="letterAccent" aria-hidden="true">✨</span>
+        <h3 class="letter-title" id="letterTitle">You Are Special</h3>
+        <div class="letter-lines" id="letterLines"></div>
+        <p class="letter-signoff">— Your Little Brother ❤️</p>
+      </article>
+
+      <div class="letter-nav">
+        <button id="letterPrevBtn" class="btn-ghost" type="button" disabled>← Previous</button>
+        <button id="openLetterBtn" class="btn-gold" type="button">Open Letter 💌</button>
+        <button id="letterNextBtn" class="btn-gold" type="button">Next Letter →</button>
+      </div>
+      <p class="letter-dots" id="letterDots" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <!-- ===== CUTE SIBLING MOMENT ===== -->
+  <section id="sibling" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter Four · Bhai-Behen Things</p>
+      <h2 class="section-title">Thodi Nok-Jhok, <em>Bohat Saara Pyaar</em></h2>
+    </div>
+    <div class="sibling-grid">
+      <div class="sibling-card glass reveal"><span class="sibling-emoji" aria-hidden="true">😄</span><h3>Kabhi Chhoti Si Nok-Jhok</h3><p>Chhoti-chhoti baaton par takraar, phir bina wajah wali hasi.</p></div>
+      <div class="sibling-card glass reveal"><span class="sibling-emoji" aria-hidden="true">😂</span><h3>Thoda Pareshan Karna</h3><p>Thoda pareshan karna bhi mera right hai, Didi!</p></div>
+      <div class="sibling-card glass reveal"><span class="sibling-emoji" aria-hidden="true">🤍</span><h3>Chhoti Baaton Mein Care</h3><p>Bina kahe samajh jaana — yehi toh bhai-behen ka bond hai.</p></div>
+      <div class="sibling-card glass reveal"><span class="sibling-emoji" aria-hidden="true">❤️</span><h3>End Mein... Pyaar Hi Pyaar</h3><p>But at the end of the day, you're always special, Didi.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FUTURE WISHES ===== -->
+  <section id="future" class="section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter Five · Wishes For Your Future</p>
+      <h2 class="section-title">May Your Stars <em>Always Shine</em></h2>
+    </div>
+    <div class="future-grid">
+      <div class="future-card glass reveal"><img src="assets/icons/star.svg" alt="" width="22" height="22"><p>May your dreams find their way to reality.</p></div>
+      <div class="future-card glass reveal"><img src="assets/icons/heart.svg" alt="" width="22" height="22"><p>May you always find reasons to smile.</p></div>
+      <div class="future-card glass reveal"><img src="assets/icons/moon.svg" alt="" width="22" height="22"><p>May every new chapter be more beautiful than the last.</p></div>
+      <div class="future-card glass reveal"><img src="assets/icons/star.svg" alt="" width="22" height="22"><p>May success, peace and happiness always stay with you.</p></div>
+      <div class="future-card glass reveal wide"><img src="assets/icons/heart.svg" alt="" width="22" height="22"><p>Keep believing in yourself, Didi. Your journey is special.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL EMOTIONAL LETTER ===== -->
+  <section id="finalLetter" class="section final-letter-section">
+    <div class="final-moon" aria-hidden="true"><span class="final-moon-disc"></span></div>
+    <div class="section-head reveal">
+      <p class="eyebrow">Chapter Six · The Last Letter</p>
+      <h2 class="section-title">Jaise Chaand, <em>Hamesha Aasman Ka Hissa</em></h2>
+    </div>
+    <div class="final-letter-card glass reveal">
+      <p class="final-line">Jaise chaand hamesha aasman ka hissa rehta hai, chahe kabhi baadal usse chhupa dein... waise hi kuch log hamari life mein hamesha apni ek special jagah banaye rakhte hain.</p>
+      <p class="final-line">Zindagi kitni bhi busy ho jaaye, waqt kitna bhi badal jaaye... Aapki jagah meri life mein hamesha special rahegi.</p>
+      <p class="final-line highlight">Bas hamesha khush rehna, Khushi Didi. ❤️</p>
+      <p class="final-signoff">With love,<br><span>Your Little Brother.</span></p>
+    </div>
+  </section>
+
+  <!-- ===== FINAL BIRTHDAY CELEBRATION ===== -->
+  <section id="celebration" class="section celebration-section">
+    <div class="hearts-field" id="heartsField" aria-hidden="true"></div>
+    <div class="celebration-inner reveal">
+      <p class="eyebrow">The End... Or Is It Just The Beginning?</p>
+      <h2 class="celebration-title">HAPPY BIRTHDAY,<br>KHUSHI DIDI! ❤️</h2>
+      <p class="celebration-line">Surprise toh bas ek bahana tha...</p>
+      <p class="celebration-line">Ye chhoti si duniya sirf aapke liye banayi hai.</p>
+      <div class="celebration-actions">
+        <button id="confettiBtn" class="btn-gold" type="button">Celebrate Again 🎉</button>
+        <a href="#letters" class="btn-ghost">Read Your Letters Again 💌</a>
+        <a href="#gallery" class="btn-ghost">See Memories Again 📸</a>
+        <button id="replayBtn" class="btn-ghost" type="button">↺ Replay From The Start</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Made with ❤️ by your little brother · For Khushi Didi · 1 January 2027</p>
+  </footer>
+</main>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+  <figure class="lb-figure">
+    <img id="lbImg" src="" alt="Memory photo">
+    <figcaption id="lbCaption"></figcaption>
+    <p class="lb-counter" id="lbCounter"></p>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
