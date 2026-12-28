@@ -43,7 +43,7 @@ const MEDIA = {
 let TARGET_UTC = Date.UTC(2027, 0, 1, 0, 0, 0) - (5 * 60 + 30) * 60 * 1000;
 
 /* ★★★ COUNTDOWN SWITCH: true = ON (final surprise), false = OFF (seedha experience) ★★★ */
-const COUNTDOWN_ENABLED = true;
+const COUNTDOWN_ENABLED = false;
 /* Test-only override (ignored in normal use): ?testOffsetMs=<ms> shifts the
    birthday moment — used by the automated browser tests. */
 try {
